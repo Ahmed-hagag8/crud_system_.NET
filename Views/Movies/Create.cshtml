@@ -1,0 +1,87 @@
+@model MvcMovie.Models.Movie
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<style>
+    body {
+        background: url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4') no-repeat center center/cover;
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .glass-card {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .glass-card .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+
+    .glass-card .form-control:focus {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border-color: #ff4d4d;
+        box-shadow: none;
+    }
+</style>
+
+<div class="container py-5" style="max-width: 800px;">
+    <div class="card shadow-lg border-0 rounded-3 glass-card text-light">
+        <div class="card-header bg-danger text-white text-center fs-4 fw-bold">
+            🎬 Create New Movie
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-warning mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control border-secondary" required />
+                    <span asp-validation-for="Title" class="text-warning"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ReleaseDate" class="form-label"></label>
+                    <input asp-for="ReleaseDate" type="date" class="form-control border-secondary" required />
+                    <span asp-validation-for="ReleaseDate" class="text-warning"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label"></label>
+                    <input asp-for="Rating" class="form-control border-secondary" required />
+                    <span asp-validation-for="Rating" class="text-warning"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control border-secondary" required />
+                    <span asp-validation-for="Price" class="text-warning"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-danger btn-lg fw-bold">
+                        ➕ Add Movie
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="card-footer text-center">
+            <a asp-action="Index" class="btn btn-outline-light">⬅ Back to List</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

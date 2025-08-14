@@ -1,0 +1,89 @@
+@model MvcMovie.Models.Movie
+
+@{
+    ViewData["Title"] = "Details";
+    
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: url('/images/3.png') no-repeat center center fixed;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+    }
+
+    .details-card {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(12px);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        max-width: 600px;
+        margin: 100px auto;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+    }
+
+    h1, h4 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    dt {
+        font-weight: bold;
+    }
+
+    a {
+        color: #ffd700;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    /* MyMovieApp logo/link */
+    .app-logo {
+        position: fixed;
+        top: 50%;
+        left: 30px;
+        transform: translateY(-50%);
+        font-size: 28px;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+    }
+
+    .app-logo:hover {
+        color: #ffd700;
+    }
+</style>
+
+
+<div class="card-container">
+    <div class="details-card">
+        <h1>Details</h1>
+        <h4>Movie</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Title)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Title)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ReleaseDate)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.ReleaseDate)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Rating)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Rating)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Price)</dt>
+            <dd class="col-sm-9">$@Html.DisplayFor(model => model.Price)</dd>
+        </dl>
+
+        <div class="details-links">
+            <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+            <a asp-action="Index">Back to List</a>
+        </div>
+    </div>
+</div>

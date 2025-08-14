@@ -1,0 +1,103 @@
+@model MvcMovie.Models.Movie
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<style>
+    body {
+        background: url('https://images.unsplash.com/photo-1485846234645-a62644f84728') no-repeat center center/cover;
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .glass-card {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 30px;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-card .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-card .form-control:focus {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border-color: #ff4d4d;
+        box-shadow: none;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    .btn-danger {
+        background-color: #ff4d4d;
+        border: none;
+    }
+
+    .btn-outline-light {
+        border-color: white;
+        color: white;
+    }
+
+    .btn-outline-light:hover {
+        background-color: white;
+        color: black;
+    }
+</style>
+
+<div class="glass-card shadow-lg">
+    <h2 class="text-center fw-bold mb-4">✏ Edit Movie</h2>
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-warning mb-3"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-warning"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ReleaseDate" class="form-label"></label>
+            <input asp-for="ReleaseDate" type="date" class="form-control" />
+            <span asp-validation-for="ReleaseDate" class="text-warning"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Rating" class="form-label"></label>
+            <input asp-for="Rating" class="form-control" />
+            <span asp-validation-for="Rating" class="text-warning"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label"></label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price" class="text-warning"></span>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-danger btn-lg fw-bold">💾 Save</button>
+            <a asp-action="Index" class="btn btn-outline-light btn-lg">⬅ Back to List</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    body {
+
+        font-family: Arial, sans-serif;
+        @* background: linear-gradient(135deg, #141414, #1f1f1f); *@
+        background: url('/images/2.jpg') no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .text-center {
+        text-align: center;
+        padding: 50px;
+    }
+
+    h1.display-4 {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #e50914; 
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.2rem;
+        color: #b3b3b3;
+    }
+
+    a {
+        color: #e50914;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+   
+    .btn-netflix {
+        display: inline-block;
+        background-color: #e50914;
+        color: white;
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 4px;
+        margin-top: 20px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-netflix:hover {
+        background-color: #f40612;
+    }
+</style>
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+  <a asp-controller="Movies" asp-action="Index" class="btn-netflix">Get Started</a>
+</div>
+
+
